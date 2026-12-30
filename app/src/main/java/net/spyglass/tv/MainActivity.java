@@ -30,6 +30,10 @@ public class MainActivity extends Activity {
     private static final String JELLYFIN_START = "org.jellyfin.androidtv.ui.startup.StartupActivity";
     private static final String[] YOUTUBE = {"com.google.android.youtube.tv", "com.amazon.firetv.youtube"};
 
+    // Newer web views ignore window.close() from a page, so the page's Close button asks for this address instead.
+    private static final String CLOSE = "spyglass-tv:close";
+    private static final String CLOSE_BY_APP = "window.close = function () { location.href = '" + CLOSE + "'; };";
+
     private WebView web;
     private View offline;
     private String server;
@@ -69,7 +73,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new Pages());
         web.setWebChromeClient(new WebChromeClient() {
             @Override
-            public void onCloseWindow(WebView view) { finish(); } // "Close Spyglass?", Close
+            public void onCloseWindow(WebView view) { finish(); } // where the web view still allows it
         });
         web.requestFocus(View.FOCUS_DOWN);
         if (state == null || web.restoreState(state) == null) open();
@@ -96,7 +100,16 @@ public class MainActivity extends Activity {
 
     private final class Pages extends WebViewClient {
         @Override
+        public void onPageFinished(WebView view, String url) {
+            view.evaluateJavascript(CLOSE_BY_APP, null);
+        }
+
+        @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            if (CLOSE.equals(request.getUrl().toString())) { // "Close Spyglass?", Close
+                finish();
+                return true;
+            }
             Links.Link link = Links.of(request.getUrl().toString(), server);
             switch (link.kind) {
                 case INSIDE: return false;

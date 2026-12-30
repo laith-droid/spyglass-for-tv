@@ -2,6 +2,7 @@ package net.spyglass.tv;
 
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.content.Intent;
@@ -72,6 +73,20 @@ public class FirstStartTest {
         // A server that is not there keeps the person on this screen, with a reason.
         type("http://localhost:1");
         see(By.textStartsWith("Can't reach that address"), 30_000);
+
+        // Back to Spyglass as it was, and out of it: Back opens the side menu, then the question. Close closes.
+        tv.pressBack();
+        see(By.textContains("Trending"), SLOW);
+        settle();
+        tv.pressBack();
+        settle();
+        tv.pressBack();
+        see(By.text("Close Spyglass?"), 15_000);
+        shot("8-close");
+        tv.pressDPadRight();
+        settle();
+        tv.pressDPadCenter();
+        assertTrue("Close did not close the app", tv.wait(Until.gone(By.pkg(app.getPackageName())), 10_000));
     }
 
     private void type(String address) {

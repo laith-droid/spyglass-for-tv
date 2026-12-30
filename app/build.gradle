@@ -20,8 +20,8 @@ android {
         applicationId 'net.spyglass.tv'
         minSdk 26
         targetSdk 34
-        versionCode 10
-        versionName project.findProperty('appVersion') ?: '2.0' // -PappVersion=2.0-beta1 marks a test build
+        versionCode 11
+        versionName project.findProperty('appVersion') ?: '2.0.1' // -PappVersion=2.1-beta1 marks a test build
         buildConfigField 'String', 'START_URL', "\"${spyglassUrl}\""
         manifestPlaceholders = [tvOnly: project.hasProperty('play')]
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'

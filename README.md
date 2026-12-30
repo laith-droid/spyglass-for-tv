@@ -23,7 +23,7 @@ The app isn't in an app store. You install the APK yourself.
 
    ```
    adb connect <your TV's address>
-   adb install spyglass-tv-2.0.apk
+   adb install spyglass-tv-2.0.1.apk
    ```
 
 4. Turn debugging off again when you're done.
@@ -38,7 +38,7 @@ Then sign in with Quick Connect or your Jellyfin password. To play titles, insta
 | Device | State |
 | --- | --- |
 | Fire TV with Fire OS 7 or 8 | Tested on a Fire TV Cube and a Fire TV Stick 4K |
-| Android TV and Google TV, Android 8 or later | Tested on an Android 14 emulator, not on a real device yet |
+| Android TV and Google TV, Android 8 or later | Tested on a Sony BRAVIA with Android TV 14 |
 | Fire TV with Vega OS | Doesn't work: Vega OS doesn't run Android apps |
 
 ## Good to know

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 (2026-12-30)
+
+- Fixed: **Close** in "Close Spyglass?" did nothing on TVs with a newer built-in web view. Pressing Back once more still
+  closed it
+- Tested on a real Android TV for the first time, a Sony BRAVIA with Android TV 14
+
 ## 2.0 (2026-12-30)
 
 First public release. Earlier versions were private.
