@@ -1,0 +1,17 @@
+<!-- Buttons and the address box. Focus is a light ring as well as a colour, so it never rests on colour alone. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <corners android:radius="12dp" />
+            <solid android:color="@color/shallow" />
+            <stroke android:width="3dp" android:color="@color/foam" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="12dp" />
+            <solid android:color="@color/deep" />
+            <stroke android:width="1dp" android:color="@color/shallow" />
+        </shape>
+    </item>
+</selector>

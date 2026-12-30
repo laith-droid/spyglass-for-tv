@@ -1,0 +1,3 @@
+# Only for a private build that should open one Spyglass without asking for its address.
+# Copy to config.local (git-ignored) and set the address. Never use it for a build that other people get.
+spyglassUrl=https://spyglass.example.com/

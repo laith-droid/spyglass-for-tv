@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="38 38 436 436" width="512" height="512">
+<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#16314d"/><stop offset="1" stop-color="#07111c"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#fbe39a"/><stop offset=".45" stop-color="#d9a73e"/><stop offset="1" stop-color="#8a6418"/></linearGradient>
+<linearGradient id="brassDark" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#c99434"/><stop offset="1" stop-color="#5e430f"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5">
+ <stop offset="0" stop-color="#d9a3f0" stop-opacity=".95"/><stop offset=".35" stop-color="#b36fd0" stop-opacity=".55"/>
+ <stop offset="1" stop-color="#b36fd0" stop-opacity="0"/></radialGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#4fd1c5"/><stop offset=".35" stop-color="#00a4dc"/><stop offset="1" stop-color="#0a4f7a"/></linearGradient><clipPath id="sq"><rect width="512" height="512"/></clipPath></defs>
+<g clip-path="url(#sq)">
+<clipPath id="lens"><circle cx="256" cy="256" r="190"/></clipPath>
+<g clip-path="url(#lens)">
+ <rect width="512" height="512" fill="url(#sea)"/>
+ <circle cx="330" cy="170" r="34" fill="#f2e6c4"/>
+ <circle cx="344" cy="162" r="30" fill="#16314d" opacity=".25"/>
+ <path d="M40 300 H472 V520 H40Z" fill="#0a3a5c"/>
+ <path d="M -20 300 q 32 -14 64 0 q 32 14 64 0 q 32 -14 64 0 q 32 14 64 0 q 32 -14 64 0 q 32 14 64 0 q 32 -14 64 0 q 32 14 64 0 q 32 -14 64 0" fill="none" stroke="#4fd1c5" stroke-width="6" stroke-linecap="round" opacity="1"/>
+ <path d="M 300 304 l 60 0" stroke="#f2e6c4" stroke-width="5" opacity=".5" stroke-linecap="round"/>
+ <path d="M 312 322 l 36 0" stroke="#f2e6c4" stroke-width="4" opacity=".35" stroke-linecap="round"/>
+ <circle cx="190" cy="380" r="70" fill="url(#glow)"/>
+ <g transform="translate(190 372) scale(1.0)" opacity="1">
+ <path d="M -30 0 A 30 26 0 0 1 30 0 Q 22 6 15 2 Q 8 7 0 2 Q -8 7 -15 2 Q -22 6 -30 0 Z" fill="#d9a3f0" opacity=".9"/>
+ <path d="M -16 4 q -4 14 2 26 t -2 24" stroke="#d9a3f0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+ <path d="M 0 5 q 4 14 -2 28 t 2 26" stroke="#d9a3f0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+ <path d="M 16 4 q -4 14 2 24 t -2 22" stroke="#d9a3f0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+</g>
+</g>
+<circle cx="256" cy="256" r="196" fill="none" stroke="url(#brass)" stroke-width="16"/>
+<line x1="256" y1="76" x2="256" y2="96" stroke="#d9a73e" stroke-width="4" opacity=".7"/>
+<line x1="256" y1="416" x2="256" y2="436" stroke="#d9a73e" stroke-width="4" opacity=".7"/>
+<line x1="76" y1="256" x2="96" y2="256" stroke="#d9a73e" stroke-width="4" opacity=".7"/>
+<line x1="416" y1="256" x2="436" y2="256" stroke="#d9a73e" stroke-width="4" opacity=".7"/>
+</g></svg>

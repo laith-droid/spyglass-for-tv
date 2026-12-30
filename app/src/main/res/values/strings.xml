@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Spyglass</string>
+    <string name="address_title">Welcome aboard</string>
+    <string name="address_help">Enter the address of your Spyglass, the same one you open on your phone.</string>
+    <string name="address_hint">spyglass.example.com</string>
+    <string name="address_later">To change it later, hold the Back button.</string>
+    <string name="connect">Connect</string>
+    <string name="connecting">Connecting…</string>
+    <string name="offline_title">Spyglass can\'t be reached</string>
+    <string name="offline_text">Nothing answers at %1$s. Check that this TV is online. If you use a VPN such as Tailscale, check that it is connected.</string>
+    <string name="retry">Try again</string>
+    <string name="change_server">Change server</string>
+    <string name="reload">Reload Spyglass</string>
+    <string name="close">Close Spyglass</string>
+    <string name="no_jellyfin">The Jellyfin app isn\'t installed on this TV</string>
+    <string name="no_youtube">The YouTube app isn\'t installed on this TV</string>
+    <string name="no_link">This TV can\'t open that link</string>
+</resources>

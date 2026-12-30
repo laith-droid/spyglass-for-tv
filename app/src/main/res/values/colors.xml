@@ -1,0 +1,10 @@
+<!-- The colours of Spyglass itself (docs/design.md in its repo). -->
+<resources>
+    <color name="abyss">#07111C</color>
+    <color name="deep">#0F1F2E</color>
+    <color name="shallow">#17304A</color>
+    <color name="foam">#E6F0F6</color>
+    <color name="mist">#8EA7BA</color>
+    <color name="jelly_blue">#00A4DC</color>
+    <color name="coral">#FF7A6B</color>
+</resources>

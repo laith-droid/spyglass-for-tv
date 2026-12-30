@@ -1,0 +1,56 @@
+plugins { id 'com.android.application' }
+
+def read = { String name ->
+    def values = new Properties()
+    def file = rootProject.file(name)
+    if (file.exists()) file.withInputStream { values.load(it) }
+    values
+}
+// A private build can carry its Spyglass address: -PspyglassUrl=... wins, then config.local (git-ignored, see
+// config.example). With neither, the app asks for the address on first start. A public build has neither.
+def spyglassUrl = project.findProperty('spyglassUrl') ?: read('config.local').getProperty('spyglassUrl') ?: ''
+// The release key: keystore.properties (git-ignored, see keystore.properties.example). Without it the build is
+// signed with this machine's debug key, which no store accepts.
+def storeKey = read('keystore.properties')
+
+android {
+    namespace 'net.spyglass.tv'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'net.spyglass.tv'
+        minSdk 26
+        targetSdk 34
+        versionCode 10
+        versionName project.findProperty('appVersion') ?: '2.0' // -PappVersion=2.0-beta1 marks a test build
+        buildConfigField 'String', 'START_URL', "\"${spyglassUrl}\""
+        manifestPlaceholders = [tvOnly: project.hasProperty('play')]
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    signingConfigs {
+        if (storeKey.getProperty('storeFile')) {
+            store {
+                storeFile rootProject.file(storeKey.getProperty('storeFile'))
+                storePassword storeKey.getProperty('storePassword')
+                keyAlias storeKey.getProperty('keyAlias')
+                keyPassword storeKey.getProperty('keyPassword')
+            }
+        }
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.findByName('store') ?: signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError true; disable 'OldTargetApi', 'GradleDependency', 'AndroidGradlePluginVersion' }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:core:1.6.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.3.0'
+}

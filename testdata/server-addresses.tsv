@@ -1,0 +1,35 @@
+# What a person types	what the app tries, in order (space between), or the problem: empty, not-an-address, needs-https
+# The unit tests read this file.
+spyglass.example.com	https://spyglass.example.com
+  HTTPS://Spyglass.Example.com:8443/#/deck 	https://spyglass.example.com:8443
+https://spyglass.example.com:443/	https://spyglass.example.com
+https://spyglass.example.com/?tv=1	https://spyglass.example.com
+http://spyglass.example.com	needs-https
+http://203.0.113.7	needs-https
+203.0.113.7:8000	https://203.0.113.7:8000
+tower:8000	https://tower:8000 http://tower:8000
+http://tower.local:8000	http://tower.local:8000
+http://tower:80	http://tower
+http://10.0.0.1	http://10.0.0.1
+http://172.16.0.1	http://172.16.0.1
+http://172.31.0.1	http://172.31.0.1
+http://192.168.0.1	http://192.168.0.1
+http://172.15.0.1	needs-https
+http://172.32.0.1	needs-https
+http://192.169.0.1	needs-https
+http://11.0.0.1	needs-https
+http://10.0.0.1.example.com	needs-https
+http://local.example.com	needs-https
+   	empty
+my server	not-an-address
+ftp://spyglass.example.com	not-an-address
+https://user:pw@spyglass.example.com	not-an-address
+https://	not-an-address
+300.1.1.1	not-an-address
+1.2.3	not-an-address
+-bad.example.com	not-an-address
+a..b	not-an-address
+spyglass.example.com:0	not-an-address
+spyglass.example.com:99999	not-an-address
+javascript:alert(1)	not-an-address
+file:///etc/hosts	not-an-address

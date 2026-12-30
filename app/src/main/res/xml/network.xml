@@ -1,0 +1,5 @@
+<!-- Plain http is let through here because a server at home may have nothing else, and Android can't name
+     "addresses at home". ServerAddress.java refuses it for every other address. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
